@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b82f6" />
+  <title>G0394 – Typing Runner (Educational)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== MAIN MENU SCREEN ==================== -->
+    <section id="menuScreen" class="screen menu-screen active" aria-label="Main Menu">
+      <div class="menu-bg-decor" aria-hidden="true">
+        <div class="decor-cloud cloud-1"></div>
+        <div class="decor-cloud cloud-2"></div>
+        <div class="decor-cloud cloud-3"></div>
+        <div class="decor-hills"></div>
+        <div class="decor-road"></div>
+      </div>
+
+      <div class="menu-card">
+        <div class="brand-badge">
+          <span class="project-tag">G0394 • EDUCATIONAL 2D RUNNER</span>
+          <div class="logo-row">
+            <div class="logo-icon" aria-hidden="true">⌨️</div>
+            <div class="logo-text">
+              <h1 class="game-title">TYPING RUNNER</h1>
+              <p class="game-subtitle">Learn Typing Through Gaming</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-stats-banner">
+          <div class="best-score-pill">
+            <span class="pill-label">🏆 Best Score</span>
+            <span id="menuBestScore" class="pill-value">0</span>
+          </div>
+          <button id="menuSoundBtn" type="button" class="btn btn-icon-pill" aria-pressed="true">
+            <span class="sound-icon">🔊</span>
+            <span class="sound-label">Sound: ON</span>
+          </button>
+        </div>
+
+        <div class="difficulty-section">
+          <h2 class="section-label">Choose Difficulty</h2>
+          <div class="difficulty-grid" role="radiogroup" aria-label="Difficulty Selection">
+            <button type="button" class="diff-card selected" data-difficulty="easy" aria-pressed="true">
+              <span class="diff-badge easy">EASY</span>
+              <span class="diff-desc">Short words • Slow</span>
+              <span class="diff-lives">❤️❤️❤️❤️❤️ 5 Lives</span>
+            </button>
+            <button type="button" class="diff-card" data-difficulty="medium" aria-pressed="false">
+              <span class="diff-badge medium">MEDIUM</span>
+              <span class="diff-desc">Medium words • Steady</span>
+              <span class="diff-lives">❤️❤️❤️ 3 Lives</span>
+            </button>
+            <button type="button" class="diff-card" data-difficulty="hard" aria-pressed="false">
+              <span class="diff-badge hard">HARD</span>
+              <span class="diff-desc">Long words • Fast</span>
+              <span class="diff-lives">❤️❤️ 2 Lives</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="playBtn" type="button" class="btn btn-primary btn-lg">
+            <span>▶</span> Play Game
+          </button>
+          <button id="howToPlayBtn" type="button" class="btn btn-secondary btn-lg">
+            <span>📘</span> How to Play
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY MODAL ==================== -->
+    <div id="howToPlayModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="howToTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="howToTitle">📘 How to Play</h2>
+          <button id="closeHowToBtn" type="button" class="btn-close" aria-label="Close instructions">✕</button>
+        </div>
+        <div class="modal-body">
+          <ol class="howto-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Watch the Road</strong>
+                <p>Your runner dashes forward automatically while word obstacles roll toward you.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Type the Word</strong>
+                <p>Type the active word shown above the nearest obstacle. Green letters mean correct; red means fix with Backspace!</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Clear &amp; Learn</strong>
+                <p>Completing a word blasts the obstacle away, earns +10 points plus streak bonuses, and reveals the word's meaning!</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <div>
+                <strong>Protect Your Lives</strong>
+                <p>If an obstacle reaches your runner, you lose a life. Game speed rises as your score climbs!</p>
+              </div>
+            </li>
+          </ol>
+          <div class="howto-tips">
+            <strong>Controls &amp; Mobile Tip:</strong> On desktop, just start typing (press <kbd>Esc</kbd> to pause). On phones &amp; tablets, tap the typing bar at the bottom to open your virtual keyboard.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="gotItBtn" type="button" class="btn btn-primary">Got It, Let's Run!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="gameScreen" class="screen game-screen" aria-label="Gameplay" hidden>
+      <!-- Top HUD Dashboard -->
+      <header class="hud-bar">
+        <div class="hud-stats">
+          <div class="stat-chip score-chip">
+            <span class="stat-label">Score</span>
+            <span id="hudScore" class="stat-value">0</span>
+          </div>
+          <div class="stat-chip best-chip">
+            <span class="stat-label">Best</span>
+            <span id="hudBest" class="stat-value">0</span>
+          </div>
+          <div class="stat-chip acc-chip">
+            <span class="stat-label">Accuracy</span>
+            <span id="hudAccuracy" class="stat-value">100%</span>
+          </div>
+          <div class="stat-chip words-chip">
+            <span class="stat-label">Words</span>
+            <span id="hudWords" class="stat-value">0</span>
+          </div>
+          <div class="stat-chip lives-chip" aria-live="polite">
+            <span class="stat-label">Lives</span>
+            <span id="hudLives" class="lives-hearts">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <span id="hudDifficultyBadge" class="hud-diff-pill easy">EASY</span>
+          <button id="hudPauseBtn" type="button" class="btn btn-hud" title="Pause Game (Esc)" aria-label="Pause Game">
+            ⏸ <span class="btn-text">Pause</span>
+          </button>
+          <button id="hudRestartBtn" type="button" class="btn btn-hud" title="Restart Game" aria-label="Restart Game">
+            🔄 <span class="btn-text">Restart</span>
+          </button>
+          <button id="hudSoundBtn" type="button" class="btn btn-hud" title="Toggle Sound" aria-label="Toggle Sound" aria-pressed="true">
+            🔊
+          </button>
+          <button id="hudMenuBtn" type="button" class="btn btn-hud btn-hud-danger" title="Main Menu" aria-label="Main Menu">
+            🏠 <span class="btn-text">Menu</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2D Canvas Stage -->
+      <main class="canvas-stage" id="canvasStage">
+        <canvas id="gameCanvas" aria-label="Typing Runner 2D Game World"></canvas>
+
+        <!-- Educational Meaning Toast -->
+        <div id="meaningToast" class="meaning-toast" aria-live="polite" hidden>
+          <span class="meaning-badge">📖 LEARN</span>
+          <span id="meaningWord" class="meaning-word">WORD</span>
+          <span id="meaningText" class="meaning-text">Short meaning appears here</span>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="state-overlay" hidden>
+          <div class="overlay-card">
+            <div class="overlay-icon">⏸️</div>
+            <h2>Game Paused</h2>
+            <p class="overlay-sub">Take a breather! Your streak is safe.</p>
+            <div class="overlay-actions">
+              <button id="resumeBtn" type="button" class="btn btn-primary btn-lg">▶ Resume Game</button>
+              <button id="pauseRestartBtn" type="button" class="btn btn-secondary">🔄 Restart</button>
+              <button id="pauseSoundBtn" type="button" class="btn btn-secondary">🔊 Sound: ON</button>
+              <button id="pauseMenuBtn" type="button" class="btn btn-ghost">🏠 Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameOverOverlay" class="state-overlay" hidden>
+          <div class="overlay-card gameover-card">
+            <div id="newRecordBadge" class="new-record-badge" hidden>🎉 NEW HIGH SCORE!</div>
+            <div class="overlay-icon">🏁</div>
+            <h2>Run Complete!</h2>
+            <p id="motivationalMsg" class="motivational-msg">Great effort! Keep practicing to build speed and accuracy.</p>
+
+            <div class="summary-grid">
+              <div class="summary-item highlight">
+                <span class="sum-label">Final Score</span>
+                <span id="finalScore" class="sum-value">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">Best Score</span>
+                <span id="finalBestScore" class="sum-value">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">Accuracy</span>
+                <span id="finalAccuracy" class="sum-value">100%</span>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">Words Cleared</span>
+                <span id="finalWords" class="sum-value">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">Mistakes</span>
+                <span id="finalMistakes" class="sum-value">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">Best Streak</span>
+                <span id="finalStreak" class="sum-value">0</span>
+              </div>
+            </div>
+
+            <div id="learnedWordsSection" class="learned-words-box" hidden>
+              <h3>📚 Words Practiced This Run</h3>
+              <div id="learnedWordsList" class="learned-words-list"></div>
+            </div>
+
+            <div class="overlay-actions two-col">
+              <button id="playAgainBtn" type="button" class="btn btn-primary btn-lg">▶ Play Again</button>
+              <button id="gameOverMenuBtn" type="button" class="btn btn-secondary btn-lg">🏠 Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Typing Dock (Desktop & Mobile Virtual Keyboard Friendly) -->
+      <footer class="typing-dock" id="typingDock">
+        <div class="typing-meta-row">
+          <div class="target-preview">
+            <span class="target-label">Target:</span>
+            <span id="targetWordDisplay" class="target-letters">READY</span>
+          </div>
+          <div class="streak-speed-pills">
+            <span id="streakBadge" class="mini-pill streak">🔥 Streak: 0</span>
+            <span id="speedBadge" class="mini-pill speed">⚡ 1.0x</span>
+          </div>
+        </div>
+
+        <label for="typingInput" class="typing-input-wrap" id="typingInputWrap">
+          <span class="input-prefix" aria-hidden="true">⌨️</span>
+          <input
+            id="typingInput"
+            type="text"
+            class="typing-input"
+            placeholder="Type the obstacle word here..."
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            inputmode="text"
+            enterkeyhint="done"
+            aria-label="Type the current obstacle word"
+          />
+          <span id="typingFeedbackBadge" class="feedback-badge neutral">READY</span>
+        </label>
+      </footer>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
