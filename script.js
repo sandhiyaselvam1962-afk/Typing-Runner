@@ -178,10 +178,13 @@
     }
   };
 
+   
+
   const OBSTACLE_THEMES = ["crate", "hurdle", "books", "barrel", "cone"];
   const STORAGE_KEY_BEST = "g0394_typing_runner_best_score";
   const STORAGE_KEY_SOUND = "g0394_typing_runner_sound";
 
+   # web audio
   // --------------------------------------------------------------------------
   // 2. WEB AUDIO API SOUND & BACKGROUND MUSIC ENGINE
   // --------------------------------------------------------------------------
